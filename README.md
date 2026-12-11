@@ -2,6 +2,16 @@
 
 **InvoiceGuard — AI-assisted invoice verification and duplicate detection**
 
+## Live Application
+
+**Live Demo:** [Launch InvoiceGuard](https://invoiceguard-tejaswi.streamlit.app)
+
+**GitHub Repository:** [InvoiceGuard Source Code](https://github.com/Tejaswi1216/InvoiceGuard)
+
+InvoiceGuard is deployed on Streamlit Community Cloud. Evaluators can test the application using the synthetic invoices provided in the `sample_invoices` directory without installing any software locally.
+
+**Note:** This is a demonstration prototype. Please use synthetic invoices only. Cloud database storage may reset during application restarts, and the application does not authorize or execute payments.
+
 InvoiceGuard is a web-based decision-support application designed to help council staff extract, verify and review invoices before payment authorization.
 
 ## The problem, in my words
