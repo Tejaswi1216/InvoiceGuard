@@ -159,22 +159,40 @@ The automated tests use synthetic inputs and isolated temporary databases. They 
 | Manual identity corrections could potentially remove duplicate findings | Added duplicate checks against both original and corrected invoice information |
 | Degraded invoice did not generate an uncertainty warning | Documented the limitation and retained human document review |
 
-## 9. Verification Limitations
+## Cloud Deployment Verification
 
-- Testing used synthetic invoices rather than real council documents.
-- All nine initial manual scenarios produced the expected validation status, but this is not a statistical measurement of extraction accuracy.
-- Complete field-by-field verification was performed for the initial clean invoice. Other scenarios were primarily verified through visible extracted values and validation outcomes.
-- No genuine extraction errors were identified in the inspected values.
-- AI-generated evidence and uncertainty warnings are not independently guaranteed to be accurate.
-- Reviewer names are self-reported rather than authenticated.
-- SQLite audit records are persistent but not tamper-proof.
-- Concurrent invoice submissions have not been comprehensively tested.
-- The application does not integrate with actual payment or purchase-order systems.
+**Testing date:** 11 December 2026
 
-## 10. Conclusion
+**Hosting platform:** Streamlit Community Cloud
 
-InvoiceGuard successfully produced the expected validation outcomes across nine initial manual verification scenarios and passed all 22 automated unit tests.
+**Live application:** https://invoiceguard-tejaswi.streamlit.app
 
-The results demonstrate that structured AI extraction combined with deterministic financial checks, duplicate detection and human review can support safer invoice processing.
+**Repository:** https://github.com/Tejaswi1216/InvoiceGuard
 
-InvoiceGuard remains a decision-support prototype. Passing automated checks does not constitute payment authorization.
+Following successful local testing, InvoiceGuard was deployed to Streamlit Community Cloud and tested using synthetic invoice documents.
+
+| Test | Expected behaviour | Observed result | Status |
+|---|---|---|---|
+| Clean PDF invoice | Extract GBP 1,200, three line items and zero risk flags | Expected values extracted | PASS |
+| Cross-format duplicate invoice | Detect an existing invoice uploaded as a PNG image and block recording | Duplicate detected and recording blocked | PASS |
+| Incorrect invoice total | Detect the GBP 300 discrepancy and block recording | Discrepancy detected and recording blocked | PASS |
+
+### Deployment Findings
+
+- The application successfully started in the cloud environment.
+- Gemini API integration worked using securely configured Streamlit Secrets.
+- PDF and image invoice processing worked in the deployed environment.
+- Duplicate detection and arithmetic validation produced the expected outcomes.
+- No API credentials were intentionally committed to the public repository.
+
+### Verification Evidence and Limitations
+
+The clean invoice extraction was verified through a screenshot. The duplicate and incorrect total outcomes were confirmed by the developer during manual testing.
+
+Long-term database persistence across cloud restarts, concurrent user access, API rate limits and production security have not been fully tested.
+
+The deployed application is a demonstration prototype intended for synthetic invoices only.
+
+### Conclusion
+
+Cloud testing demonstrated that the core invoice extraction, validation and duplicate detection workflow operates in both the local and deployed environments. These results support the feasibility of InvoiceGuard as a human-supervised invoice verification tool, rather than an autonomous payment approval system.
