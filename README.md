@@ -340,7 +340,7 @@ InvoiceGuard is a functional decision-support prototype, not a production-certif
 
 ## Demo:[ DEMO_VIDEO_LINK](https://drive.google.com/file/d/1RAFy-nwJwa2_rvY3I1e05ZKFqGfg3Zay/view?usp=sharing)
 
-A 3–5 minute demonstration will cover:
+A 5–10 minute demonstration will cover:
 
 - Uploading and extracting a valid invoice.
 - Reviewing extracted information against the original document.
