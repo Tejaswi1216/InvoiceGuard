@@ -338,7 +338,7 @@ AI-generated code and extracted information can contain errors. I remain respons
 
 InvoiceGuard is a functional decision-support prototype, not a production-certified financial processing system.
 
-## Demo: DEMO_VIDEO_LINK
+## Demo:[ DEMO_VIDEO_LINK](https://drive.google.com/file/d/1RAFy-nwJwa2_rvY3I1e05ZKFqGfg3Zay/view?usp=sharing)
 
 A 3–5 minute demonstration will cover:
 
